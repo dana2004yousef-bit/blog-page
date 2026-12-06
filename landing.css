@@ -1,0 +1,70 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#0f172a; color:white; }
+
+/* TODO 1: Navbar Flexbox */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 40px;
+    background: rgba(15,23,42,0.95);
+}
+.logo { font-size:24px; font-weight:bold; color:#4caf50; }
+.nav-links a { color:white; text-decoration:none; margin-right:20px; }
+.nav-links a:hover { color:#4caf50; }
+
+/* TODO 2: Hero Flexbox */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+}
+.hero h1 { font-size:50px; margin-bottom:15px; }
+.hero p { font-size:18px; color:#cbd5e1; margin-bottom:25px; }
+.btn { background:#4caf50; color:white; padding:12px 25px; border-radius:25px; text-decoration:none; margin:5px; display:inline-block; }
+.btn2 { background:transparent; border:2px solid #4caf50; }
+
+.features, .testimonials { padding:80px 40px; text-align:center; }
+
+/* TODO 3: Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top:30px;
+}
+.card { background:#1e293b; padding:30px; border-radius:15px; }
+
+/* TODO 4: Testimonials Flexbox */
+.testimonials-flex {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top:30px;
+}
+.t-card { background:#1e293b; padding:25px; border-radius:15px; width:300px; }
+.t-card span { display:block; color:#94a3b8; margin-top:5px; }
+
+/* TODO 5: Footer Grid */
+.footer { background:#020617; padding:50px 40px; text-align:center; }
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align:right;
+    margin-bottom:30px;
+}
+.footer a { color:#cbd5e1; text-decoration:none; }
+.footer a:hover { color:#4caf50; }
+
+@media (max-width: 768px) {
+    .features-grid, .footer-grid { grid-template-columns: 1fr; }
+}

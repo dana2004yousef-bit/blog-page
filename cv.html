@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السيرة الذاتية - Dana Mohamed</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* TODO 1: تنسيق الصفحة والخط */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #121212;
+    color: #f0f0f0;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+/* TODO 6: ظل الحاوية */
+.cv-container {
+    max-width: 850px;
+    margin: 0 auto;
+    background-color: #1e1e1e;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+}
+
+/* TODO 2: رأس بخلفية متدرّجة */
+.cv-header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 0 0 20px 20px;
+}
+
+/* TODO 7: صورة دائرية */
+.cv-header img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid #4caf50;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    object-fit: cover;
+}
+
+.cv-header h1 {
+    margin: 15px 0 5px;
+    color: #ffffff;
+}
+
+.cv-header p {
+    color: #4caf50;
+    margin: 5px 0;
+}
+
+.cv-section {
+    padding: 25px 35px;
+}
+
+.cv-section h2 {
+    color: #4caf50;
+    border-bottom: 2px solid #4caf50;
+    padding-bottom: 8px;
+}
+
+/* TODO 3: المهارات على شكل وسوم */
+.skills-list {
+    list-style: none;
+    padding: 0;
+}
+
+.skills-list li {
+    display: inline-block;
+    background: #4caf50;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin: 5px;
+    font-size: 14px;
+}
+
+/* TODO 4: جدول منسّق */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 12px;
+    text-align: right;
+}
+
+th {
+    background-color: #16213e;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #2a2a2a;
+}
+
+/* TODO 5: تنسيق الروابط */
+a {
+    color: #4caf50;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #81c784;
+    text-decoration: underline;
+}
+
+.projects li {
+    margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="cv-container">
+
+    <div class="cv-header">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop" alt="Dana Mohamed">
+        <h1>Dana Mohamed</h1>
+        <p>مطوّر ويب | طالب في جامعة الأقصى</p>
+        <p>البريد الإلكتروني: <a href="mailto:dana@example.com">dana@example.com</a> | الهاتف: +970 59 XXX XXXX | <a href="https://github.com/dana2004yousef-bit" target="_blank">GitHub</a></p>
+    </div>
+
+    <div class="cv-section">
+        <h2>نبذة عني</h2>
+        <p>طالب شغوف بتطوير الويب، أحب التعلّم وبناء مواقع حديثة. أدرس حاليًا في جامعة الأقصى، وأركّز على تقنيات الواجهة الأمامية مثل HTML و CSS و JavaScript.</p>
+    </div>
+
+    <div class="cv-section">
+        <h2>المهارات</h2>
+        <ul class="skills-list">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>Git & GitHub</li>
+            <li>التصميم المتجاوب</li>
+            <li>حل المشكلات</li>
+            <li>Bootstrap</li>
+            <li>VS Code</li>
+        </ul>
+    </div>
+
+    <div class="cv-section">
+        <h2>المؤهلات الدراسية</h2>
+        <table>
+            <tr>
+                <th>الدرجة العلمية</th>
+                <th>المؤسسة</th>
+                <th>السنة</th>
+                <th>الحالة</th>
+            </tr>
+            <tr>
+                <td>بكالوريوس إدارة الأعمال</td>
+                <td>جامعة الأقصى</td>
+                <td>2023 - حتى الآن</td>
+                <td>قيد الدراسة</td>
+            </tr>
+            <tr>
+                <td>شهادة الثانوية العامة</td>
+                <td>المدرسة الثانوية</td>
+                <td>2019 - 2023</td>
+                <td>مكتملة</td>
+            </tr>
+            <tr>
+                <td>دورات عبر الإنترنت</td>
+                <td>freeCodeCamp / Coursera</td>
+                <td>2024</td>
+                <td>مكتملة</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="cv-section">
+        <h2>المشاريع</h2>
+        <ul class="projects">
+            <li><a href="https://dana2004yousef-bit.github.io/blog-page/blog-page.html" target="_blank">معرض أعمال شخصي (Portfolio)</a> - موقع شخصي متجاوب مبني باستخدام HTML و CSS</li>
+            <li>تطبيق آلة حاسبة - آلة حاسبة بسيطة باستخدام JavaScript</li>
+            <li>تطبيق الطقس - يجلب بيانات الطقس من واجهة برمجية (API)</li>
+        </ul>
+    </div>
+
+    <div class="cv-section">
+        <h2>تواصل معي</h2>
+        <p><a href="mailto:dana@example.com">راسلني عبر البريد</a> | <a href="#" target="_blank">LinkedIn</a> | <a href="https://github.com/dana2004yousef-bit" target="_blank">GitHub</a></p>
+    </div>
+
+</div>
+
+</body>
+</html>
