@@ -1,0 +1,119 @@
+/* TODO 1: Page and Font */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #121212;
+    color: #f0f0f0;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+/* TODO 6: Container Shadow */
+.cv-container {
+    max-width: 850px;
+    margin: 0 auto;
+    background-color: #1e1e1e;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* TODO 2: Gradient Header */
+.cv-header {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.cv-header h1 {
+    color: #ffffff;
+    margin: 10px 0 5px 0;
+    font-size: 30px;
+}
+
+.cv-header p {
+    color: #4caf50;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+/* TODO 7: Circular Photo */
+.cv-header img {
+    border-radius: 50%;
+    border: 3px solid #4caf50;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+}
+
+.content {
+    padding: 30px;
+}
+
+h2 {
+    color: #4caf50;
+    border-bottom: 2px solid #4caf50;
+    padding-bottom: 5px;
+}
+
+p, li {
+    color: #e0e0e0;
+}
+
+/* TODO 3: Skills as Tags */
+.skills {
+    list-style: none;
+    padding: 0;
+}
+
+.skills li {
+    display: inline-block;
+    background: #4caf50;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin: 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* TODO 4: Formatted Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #16213e;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #2a2a2a;
+}
+
+/* TODO 5: Links */
+a {
+    color: #4caf50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #81c784;
+    text-decoration: underline;
+}
+
+hr {
+    border: 1px solid #333;
+    margin: 25px 0;
+}
