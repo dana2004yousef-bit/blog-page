@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url('https://images.unsplash.com/photo-1504609813442-a8924e83f76e?q=80&w=2000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  padding: 25px 15px;
+  color: white;
+  transition: background-image 0.8s ease-in-out;
+}
+
+/* طبقة غامقة خفيفة فوق الصورة عشان الكلام يبين */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: -1;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 25px;
+  padding: 30px 25px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  text-align: center;
+  height: fit-content;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 900;
+  margin: 0 0 5px 0;
+  background: linear-gradient(to left, #fff, #a8e063);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.container > p {
+  color: #ddd;
+  font-size: 14px;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  background: rgba(255,255,255,0.15);
+  padding: 6px;
+  border-radius: 50px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 13px 18px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+.search-box button {
+  padding: 12px 28px;
+  background: linear-gradient(135deg, #56ab2f, #a8e063);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(168,224,99,0.4);
+}
+
+.search-box button:hover {
+  transform: scale(1.05);
+}
+
+.card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.08));
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 25px 15px;
+  border-radius: 22px;
+  margin: 20px 0;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.card h3 {
+  font-size: 65px;
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 900;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.card img {
+  width: 100px;
+  height: 100px;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.details span {
+  background: rgba(0,0,0,0.25);
+  padding: 12px 8px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+.details b {
+  display: block;
+  font-size: 17px;
+  margin-top: 3px;
+  color: #a8e063;
+}
+
+.forecast-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 12px 2px;
+}
+
+.forecast-item {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.15);
+  min-width: 105px;
+  padding: 14px 8px;
+  border-radius: 18px;
+  transition: 0.3s;
+}
+
+.forecast-item:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.25);
+}
+
+.forecast-item .day {
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.forecast-item .forecast-temp {
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.forecast-item .forecast-low {
+  color: #ccc;
+  font-size: 13px;
+}
+
+.recent-btn {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 8px 16px;
+  border-radius: 50px;
+  margin: 4px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.recent-btn:hover {
+  background: #a8e063;
+  color: #0f2027;
+  border-color: #a8e063;
+}
+
+.error {
+  background: rgba(255, 70, 70, 0.85);
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+#loading {
+  font-weight: 800;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}

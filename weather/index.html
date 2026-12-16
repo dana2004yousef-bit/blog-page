@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تطبيق الطقس</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🌦️ تطبيق الطقس</h1>
+    <div class="search-box">
+      <input id="cityInput" type="text" placeholder="اكتب اسم المدينة... Gaza">
+      <button id="searchBtn">بحث</button>
+    </div>
+
+    <p id="errorMessage" class="error" style="display:none"></p>
+    <p id="loading" style="display:none">جارٍ التحميل...</p>
+
+    <div id="weatherCard" class="card" style="display:none">
+      <h2 id="cityName"></h2>
+      <img id="weatherIcon" src="" alt="">
+      <h3 id="temperature"></h3>
+      <p id="description"></p>
+      <div class="details">
+        <span>المحسوسة: <b id="feelsLike"></b></span>
+        <span>الرطوبة: <b id="humidity"></b></span>
+        <span>الرياح: <b id="windSpeed"></b></span>
+        <span>الضغط: <b id="pressure"></b></span>
+      </div>
+    </div>
+
+    <div id="forecastSection" style="display:none">
+      <h3>توقعات 5 أيام</h3>
+      <div id="forecastRow" class="forecast-row"></div>
+    </div>
+
+    <h3>عمليات البحث الأخيرة</h3>
+    <div id="recentList"></div>
+  </div>
+  <script src="weather.js"></script>
+</body>
+</html>
