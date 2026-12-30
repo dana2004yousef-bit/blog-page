@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رشفة بن | كل رشفة حكاية</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+</head><body data-theme="brown">
+<div id="scrollProgress"></div>
+<div id="loader"><div class="cup">☕</div><b>رشفة بن</b><small>عم نحضر قهوتك...</small></div>
+<header class="topbar">
+<a class="logo" onclick="showPage('home')"><div class="logo-cup">☕</div><div><b>رشفة بن</b><small>RASHFAT BUNN</small></div></a>
+<nav>
+  <button onclick="showPage('home')">الرئيسية</button>
+  <button onclick="showPage('hot')">ساخنة</button>
+  <button onclick="showPage('cold')">باردة</button>
+  <button onclick="showPage('bakery')">معجنات</button>
+  <button onclick="showPage('snacks')">سناكات</button>
+  <button onclick="showPage('best')">الأعلى مبيعاً 🔥</button>
+</nav>
+<div class="actions">
+  <button id="themeBtn" onclick="toggleTheme()">☀️ بيج</button>
+  <button onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+</div>
+</header>
+<div class="toolbar">
+  <input id="search" placeholder="🔍 دور على منتج... لاتيه، كروسان" oninput="render()">
+  <select id="sort" onchange="render()">
+    <option value="">ترتيب: الافتراضي</option>
+    <option value="low">الأرخص أولاً</option>
+    <option value="high">الأغلى أولاً</option>
+    <option value="name">حسب الاسم</option>
+  </select>
+</div>
+<section id="page-home" class="page active">
+  <div class="hero reveal">
+    <div class="hero-text">
+      <span class="badge" id="statusBadge">✨ خان يونس | 8 صباحاً - 12 ليلاً</span>
+      <h1>كل رشفة... <span>حكاية</span></h1>
+      <p>في رشفة بن ما بنقدم قهوة بس، بنقدم قعدة وحكي وريحة بن بتفوح من أول الشارع.</p>
+      <div class="hero-btns">
+        <button class="btn" onclick="showPage('hot')">شوف المينيو ↓</button>
+        <a class="btn light" href="#reserve">احجز طاولة</a>
+      </div>
+      <div class="stats">
+        <div><b class="counter" data-to="32">0</b><span>+ منتج</span></div>
+        <div><b class="counter" data-to="4">0</b><span>أقسام</span></div>
+        <div><b class="counter" data-to="100">0</b><span>% بن أصلي</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img id="slider" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80" alt="رشفة بن">
+      <div class="float f1">☕ قهوة تركية</div>
+      <div class="float f2">🥐 كروسان طازة</div>
+    </div>
+  </div>
+  <h2 class="sec-title reveal">الأعلى مبيعاً 🔥</h2>
+  <div class="grid" id="bestGrid"></div>
+  <div class="cats reveal">
+    <div class="cat-card" onclick="showPage('hot')"><span>☕</span><h3>ساخنة</h3><p>8 مشروبات</p></div>
+    <div class="cat-card" onclick="showPage('cold')"><span>🧋</span><h3>باردة</h3><p>8 مشروبات</p></div>
+    <div class="cat-card" onclick="showPage('bakery')"><span>🥐</span><h3>معجنات</h3><p>8 أصناف</p></div>
+    <div class="cat-card" onclick="showPage('snacks')"><span>🍟</span><h3>سناكات</h3><p>8 أصناف</p></div>
+  </div>
+  <div class="story-sec reveal">
+    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="قصتنا">
+    <div>
+      <h2>قصتنا 🤎</h2>
+      <p>بلشنا رشفة بن بخان يونس بحلم صغير: مكان دافي، قهوته أصلية، وقعدته بتجمع الحبايب. كل حبة بن بنختارها، وكل كروسان بينخبز الصبح، عشان رشفتك تكون حكاية ما بتتنسى.</p>
+    </div>
+  </div>
+  <h2 class="sec-title reveal">قالوا عنا ⭐</h2>
+  <div class="cats reveal">
+    <div class="cat-card">⭐⭐⭐⭐⭐<p>"أحلى قهوة تركية دقتها بخان يونس"</p><b>أحمد</b></div>
+    <div class="cat-card">⭐⭐⭐⭐⭐<p>"الكروسان بيقرش والآيس لاتيه خيال"</p><b>سارة</b></div>
+    <div class="cat-card">⭐⭐⭐⭐⭐<p>"القعدة رايقة والخدمة بتجنن"</p><b>محمد</b></div>
+  </div>
+  <form id="reserve" class="reserve reveal" onsubmit="return reserve(event)">
+    <h2>احجز طاولتك 📅</h2>
+    <input id="rName" placeholder="اسمك" required>
+    <input id="rPhone" placeholder="رقم جوالك 05xxxxxxxx" required>
+    <input id="rPeople" type="number" min="1" max="20" placeholder="عدد الأشخاص" required>
+    <input id="rTime" type="time" required>
+    <button class="btn">ابعت الحجز واتساب 💬</button>
+  </form>
+  <div class="reserve reveal">
+    <h2>وين احنا؟ 📍</h2>
+    <p>خان يونس - شارع البحر<br>كل يوم 8 صباحاً - 12 ليلاً<br>📞 0595220831</p>
+    <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Khan+Yunis">افتح الخريطة</a>
+  </div>
+</section>
+<section id="page-hot" class="page"><h2 class="sec-title">مشروبات ساخنة ☕</h2><div class="grid" id="grid-hot"></div></section>
+<section id="page-cold" class="page"><h2 class="sec-title">مشروبات باردة 🧋</h2><div class="grid" id="grid-cold"></div></section>
+<section id="page-bakery" class="page"><h2 class="sec-title">معجنات 🥐</h2><div class="grid" id="grid-bakery"></div></section>
+<section id="page-snacks" class="page"><h2 class="sec-title">سناكات 🍟</h2><div class="grid" id="grid-snacks"></div></section>
+<section id="page-best" class="page"><h2 class="sec-title">الأعلى مبيعاً 🔥</h2><div class="grid" id="grid-best"></div></section>
+<footer><b>رشفة بن</b><br>خان يونس | 0595220831<br>صُنع بحب 🤍 بواسطة دانا محمد</footer>
+<a class="float-wa" target="_blank" href="https://wa.me/970595220831">💬</a>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div id="toast"></div>
+<aside id="cartBox">
+  <span class="close" onclick="toggleCart()">✕</span>
+  <h3>سلة طلباتك 🛒</h3>
+  <div id="cartItems"></div>
+  <input id="cartNote" placeholder="ملاحظات إضافية (مثال: بدون رغوة...)" style="width:100%;padding:10px;border-radius:12px;border:1px solid #ccc;margin:12px 0">
+  <b id="cartTotal"></b><br><br>
+  <button class="btn" onclick="sendCart()">اطلب الكل واتساب 📩</button>
+</aside>
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">✕</span>
+    <div class="modal-img-wrap"><img id="mImg" alt=""><div id="sugarFall"></div></div>
+    <h3 id="mTitle"></h3>
+    <div id="stars"></div>
+    <p class="story" id="mStory"></p>
+    <p><b>المكونات:</b> <span id="mIng"></span></p>
+    <div class="opts"><label>الحجم:</label><div id="sizeBtns"></div></div>
+    <div class="opts"><label>السكر:</label><div id="sugarBtns"></div><div id="sugarCubes"></div></div>
+    <div class="opts"><label>الكمية:</label><div><button onclick="qty=Math.max(1,qty-1);updateModal()">-</button><b id="qtyTxt">1</b><button onclick="qty++;updateModal()">+</button></div></div>
+    <div class="price-row">
+      <b id="mPrice"></b>
+      <button class="btn" onclick="addToCart()">ضيف للسلة 🛒</button>
+      <a id="mOrder" class="btn light" target="_blank">طلب مباشر</a>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script></body></html>
